@@ -1,5 +1,10 @@
 История версий
 ===
+### Версия v0.1.4
+* added:
+  - Два метода `Constructor.PageWorkingAreaWidth() unit.MM` и `Constructor.PageWorkingAreaHeight() unit.MM` для получения ширины и высоты соответственно рабочей области страницы.
+  - Константы для опций `CellOptions.Align` (и всех других _Align_), `CellOptions.FitContent`, `PaginatorOptions.Placement`
+
 ### Версия v0.1.3
 * fixed:
   - Исправлена сборка словаря ширин, если там присутствовал индекс "1".

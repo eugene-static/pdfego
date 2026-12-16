@@ -169,6 +169,16 @@ func (c *Constructor) SetCreationDate(date time.Time) {
 	c.mgr.Info().SetCreationDate(date)
 }
 
+// PageWorkingAreaWidth возвращает ширину рабочей области страницы.
+func (c *Constructor) PageWorkingAreaWidth() unit.MM {
+	return c.mgr.ViewBox().Width
+}
+
+// PageWorkingAreaHeight возвращает высоту рабочей области страницы.
+func (c *Constructor) PageWorkingAreaHeight() unit.MM {
+	return c.mgr.ViewBox().Height
+}
+
 // Возвращает экземпляр Block. Все блоки располагаются вертикально друг за другом.
 // При каждом новом вызове метода, предыдущий экземпляр рендерится и больше не может быть изменен.
 func (c *Constructor) Block(options ...NodeOptions) *Block {
@@ -649,10 +659,10 @@ func (w *Watermark) dx(wb pages.ViewBox) (dx unit.MM) {
 	switch w.alignH {
 	case alignR:
 		dx = wb.Width - w.block.width()
-	case alignM:
-		dx = (wb.Width - w.block.width()) / 2
-	default:
+	case alignL:
 		dx = 0
+	default:
+		dx = (wb.Width - w.block.width()) / 2
 	}
 
 	return dx
@@ -751,10 +761,10 @@ func (p *Paginator) dx(cfg pages.Config) (dx unit.MM) {
 	switch p.alignH {
 	case alignR:
 		dx = width - p.block.width()
-	case alignM:
-		dx = (width - p.block.width()) / 2
-	default:
+	case alignL:
 		dx = 0
+	default:
+		dx = (width - p.block.width()) / 2
 	}
 
 	return dx
@@ -1771,10 +1781,10 @@ func (c *cell) imageDx(width unit.MM) (dx unit.MM) {
 	switch c.alignH {
 	case alignR:
 		dx += c.width - width
-	case alignC:
-		dx += (c.width - width) / 2
-	default:
+	case alignL:
 		dx += 0
+	default:
+		dx += (c.width - width) / 2
 	}
 
 	return dx

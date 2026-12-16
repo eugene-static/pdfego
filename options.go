@@ -7,6 +7,27 @@ import (
 )
 
 const (
+	FitWords   = "W"
+	FitSymbols = "S"
+
+	AlignTopLeft       = "LT"
+	AlignTopCenter     = "CT"
+	AlignTopRight      = "RT"
+	AlignTopJustify    = "JT"
+	AlignMiddleLeft    = "LM"
+	AlignMiddleCenter  = "CM"
+	AlignMiddleRight   = "RM"
+	AlignMiddleJustify = "JM"
+	AlignBottomLeft    = "LB"
+	AlignBottomCenter  = "CB"
+	AlignBottomRight   = "RB"
+	AlignBottomJustify = "JB"
+
+	PlacementTop    = "T"
+	PlacementBottom = "B"
+)
+
+const (
 	borderLeft   uint8                                                 = 1 << iota // 0000 0001 (1)
 	borderRight                                                                    // 0000 0010 (2)
 	borderTop                                                                      // 0000 0100 (4)
@@ -79,7 +100,7 @@ const (
 // Wrap -- признак переноса текста. (Deprecated)
 //
 // FitContent -- способ заполнения ячейки.
-// Задается строкой, где "W" (words) означает перенос текста по словам, "S" означает перенос текста по символам.
+// Задается строкой, где "W" (words) означает перенос текста по словам, "S" (symbols) означает перенос текста по символам.
 // Если не задано, по-умолчанию тект не переносится.
 // Текст с опцией FitContent автоматически перенесется на следующую строку, если его ширина будет превышать ширину ячейки.
 // Высота строки (и всех ячеек в ней соответственно) будет увеличена под высоту области, которую занимает текст.
