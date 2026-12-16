@@ -67,7 +67,7 @@ func (tmpl *updTemplate) fill() ([]byte, error) {
 		Apply(pdfego.DefaultPaginator)
 
 	constructor.
-		Watermark(pdfego.WatermarkOptions{Align: "RB"}).
+		Watermark(pdfego.WatermarkOptions{Align: pdfego.AlignBottomRight}).
 		Apply(tmpl.watermark)
 
 	constructor.
@@ -90,12 +90,12 @@ func (tmpl *updTemplate) header(block *pdfego.Block) {
 		Table(3, pdfego.Columns(15, 5), pdfego.TableOptions{SpacingV: 5})
 
 	table.Row().
-		Cell("Универсальный передаточный документ", pdfego.CellOptions{FitContent: "W", Colspan: 2, Align: "LT"})
+		Cell("Универсальный передаточный документ", pdfego.CellOptions{FitContent: pdfego.FitWords, Colspan: 2, Align: pdfego.AlignTopLeft})
 	table.Row().
-		Cell("Статус", pdfego.CellOptions{Height: 5, Align: "LM"}).
-		Cell(tmpl.view.Status, pdfego.CellOptions{Height: 5, Align: "CM", Border: "O"})
+		Cell("Статус", pdfego.CellOptions{Height: 5, Align: pdfego.AlignMiddleLeft}).
+		Cell(tmpl.view.Status, pdfego.CellOptions{Height: 5, Align: pdfego.AlignMiddleCenter, Border: "O"})
 	table.Row().
-		Cell("1 - счет-фактура и передаточный документ (акт)\n2 - передаточный документ (акт)", pdfego.CellOptions{Align: "LB", Colspan: 2, FontSize: 5, FitContent: "W"})
+		Cell("1 - счет-фактура и передаточный документ (акт)\n2 - передаточный документ (акт)", pdfego.CellOptions{Align: pdfego.AlignBottomLeft, Colspan: 2, FontSize: 5, FitContent: pdfego.FitWords})
 
 	numberDatesRequisitesSlot := block.Slot(
 		pdfego.NodeOptions{
@@ -116,17 +116,17 @@ func (tmpl *updTemplate) header(block *pdfego.Block) {
 
 	table.Row().
 		Label("Счет-фактура").
-		Cell("№", pdfego.CellOptions{Align: "CB"}).
+		Cell("№", pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
 		Blank(tmpl.view.SfNum, "").
-		Cell("от", pdfego.CellOptions{Align: "CB"}).
+		Cell("от", pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
 		Blank(tmpl.view.SfDate, "").
 		Paragraph("(1)")
 
 	table.Row().
 		Label("Исправление").
-		Cell("№", pdfego.CellOptions{Align: "CB"}).
+		Cell("№", pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
 		BlankEmpty().
-		Cell("от", pdfego.CellOptions{Align: "CB"}).
+		Cell("от", pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
 		BlankEmpty().
 		Paragraph("(1а)")
 
@@ -136,7 +136,7 @@ func (tmpl *updTemplate) header(block *pdfego.Block) {
 
 	table.Row().
 		Cell("Приложение № 1 к постановлению Правительства Российской Федерации от 26 декабря 2011 г. № 1137\n(в редакции постановления Правительства Российской Федерации от 16 августа 2024 г. № 1096)",
-			pdfego.CellOptions{Align: "RT", Font: pdfego.FontItalic, FontSize: 5, FitContent: "W"})
+			pdfego.CellOptions{Align: "RT", Font: pdfego.FontItalic, FontSize: 5, FitContent: pdfego.FitWords})
 
 	requisites := numberDatesRequisitesSlot.
 		Block(pdfego.NodeOptions{
@@ -185,7 +185,7 @@ func (tmpl *updTemplate) header(block *pdfego.Block) {
 				"при получении оплаты, частичной оплаты или иных платежей в счет\n"+
 				"предстоящих поставок товаров (выполнения работ, оказания услуг),",
 			2,
-			pdfego.CellOptions{FitContent: "W"},
+			pdfego.CellOptions{FitContent: pdfego.FitWords},
 		)
 	table.Row().
 		Label("передачи имущественных прав №:").
@@ -215,7 +215,7 @@ func (tmpl *updTemplate) header(block *pdfego.Block) {
 		Blank(tmpl.view.CurrencyNameCode, "LB").
 		Paragraph("(7)")
 	table.Row().
-		Label("Идентификатор государственного контракта, договора (соглашения)\n(при наличии):", pdfego.CellOptions{FitContent: "W"}).
+		Label("Идентификатор государственного контракта, договора (соглашения)\n(при наличии):", pdfego.CellOptions{FitContent: pdfego.FitWords}).
 		BlankEmpty().
 		Paragraph("(8)")
 }
@@ -226,23 +226,23 @@ func (tmpl *updTemplate) tableHeader(block *pdfego.Block) {
 	optsBounded := pdfego.CellOptions{
 		Height:     15,
 		Border:     "o",
-		FitContent: "W",
+		FitContent: pdfego.FitWords,
 	}
 
 	optsBoundedRS2 := pdfego.CellOptions{
 		Rowspan:    2,
 		Border:     "o",
-		FitContent: "W",
+		FitContent: pdfego.FitWords,
 	}
 
 	optsBoundedCS2 := pdfego.CellOptions{
 		Colspan:    2,
 		Border:     "o",
-		FitContent: "W",
+		FitContent: pdfego.FitWords,
 	}
 
 	table.Row().
-		Cell("Код\nтовара/работ, услуг", pdfego.CellOptions{Height: 10, Border: "tblR", FitContent: "W", Rowspan: 2}).
+		Cell("Код\nтовара/работ, услуг", pdfego.CellOptions{Height: 10, Border: "tblR", FitContent: pdfego.FitWords, Rowspan: 2}).
 		Cell("№\nп/п", optsBoundedRS2).
 		Cell("Наименование товара\n(описание выполненных работ, оказанных услуг),\nимущественного права", optsBoundedRS2).
 		Cell("Код\nвида\nтовара", optsBoundedRS2).
@@ -269,7 +269,7 @@ func (tmpl *updTemplate) tableNumberHeader(block *pdfego.Block) {
 		Table(1, tmpl.tableColumns)
 
 	table.Row().
-		Cell("А", pdfego.CellOptions{Align: "CM", Height: 3, Border: "tblR"}).
+		Cell("А", pdfego.CellOptions{Align: pdfego.AlignMiddleCenter, Height: 3, Border: "tblR"}).
 		Outlined("1").
 		Outlined("1а").
 		Outlined("1б").
@@ -292,22 +292,22 @@ func (tmpl *updTemplate) tableDetailsIter(block *pdfego.Block, item Detail, _ in
 		Table(1, tmpl.tableColumns)
 
 	table.Row().
-		Cell(item.Code, pdfego.CellOptions{Align: "CB", Border: "tblR"}).
-		Outlined(item.Number, pdfego.CellOptions{Align: "CB"}).
-		Outlined(item.Title, pdfego.CellOptions{Align: "LB", FitContent: "W"}).
-		Outlined(item.KindID, pdfego.CellOptions{Align: "CB"}).
-		Outlined(item.OkeiID, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.OkeiCode, pdfego.CellOptions{Align: "LB"}).
-		Outlined(item.Quantity, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.Price, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.AmountWithoutVat, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.Excise, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.Vat, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.AmountVat, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.AmountWithVat, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.CountryID, pdfego.CellOptions{Align: "RB"}).
-		Outlined(item.CountryName, pdfego.CellOptions{Align: "LB"}).
-		Outlined(item.Gtd, pdfego.CellOptions{Align: "LB", FitContent: "S"})
+		Cell(item.Code, pdfego.CellOptions{Align: pdfego.AlignBottomCenter, Border: "tblR"}).
+		Outlined(item.Number, pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
+		Outlined(item.Title, pdfego.CellOptions{Align: pdfego.AlignBottomLeft, FitContent: pdfego.FitWords}).
+		Outlined(item.KindID, pdfego.CellOptions{Align: pdfego.AlignBottomCenter}).
+		Outlined(item.OkeiID, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.OkeiCode, pdfego.CellOptions{Align: pdfego.AlignBottomLeft}).
+		Outlined(item.Quantity, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.Price, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.AmountWithoutVat, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.Excise, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.Vat, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.AmountVat, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.AmountWithVat, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.CountryID, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(item.CountryName, pdfego.CellOptions{Align: pdfego.AlignBottomLeft}).
+		Outlined(item.Gtd, pdfego.CellOptions{Align: pdfego.AlignBottomLeft, FitContent: pdfego.FitSymbols})
 }
 
 func (tmpl *updTemplate) tableFooter(block *pdfego.Block) {
@@ -316,11 +316,11 @@ func (tmpl *updTemplate) tableFooter(block *pdfego.Block) {
 
 	table.Row().
 		OutlinedEmpty(pdfego.CellOptions{Border: "tblR", Height: 3}).
-		Outlined("Всего к оплате:", pdfego.CellOptions{Align: "RB", Colspan: 7, Font: pdfego.FontBold}).
-		Outlined(tmpl.view.AmountWithoutVatTotal, pdfego.CellOptions{Align: "RB"}).
-		Outlined("X", pdfego.CellOptions{Align: "CB", Colspan: 2, Font: pdfego.FontBold}).
-		Outlined(tmpl.view.AmountVatTotal, pdfego.CellOptions{Align: "RB"}).
-		Outlined(tmpl.view.AmountWithVatTotal, pdfego.CellOptions{Align: "RB"}).
+		Outlined("Всего к оплате:", pdfego.CellOptions{Align: pdfego.AlignBottomRight, Colspan: 7, Font: pdfego.FontBold}).
+		Outlined(tmpl.view.AmountWithoutVatTotal, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined("X", pdfego.CellOptions{Align: pdfego.AlignBottomCenter, Colspan: 2, Font: pdfego.FontBold}).
+		Outlined(tmpl.view.AmountVatTotal, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
+		Outlined(tmpl.view.AmountWithVatTotal, pdfego.CellOptions{Align: pdfego.AlignBottomRight}).
 		OutlinedEmpty(pdfego.CellOptions{Colspan: 3})
 }
 
@@ -330,11 +330,11 @@ func (tmpl *updTemplate) signatories(block *pdfego.Block) {
 		Table(2, pdfego.Columns(3, 6, 9), pdfego.TableOptions{SpacingH: 1})
 
 	table.Row().
-		Cell("Документ составлен", pdfego.CellOptions{Colspan: 3, Align: "LB"})
+		Cell("Документ составлен", pdfego.CellOptions{Colspan: 3, Align: pdfego.AlignBottomLeft})
 	table.Row().
-		Cell("на", pdfego.CellOptions{Align: "LB"}).
-		PagesCount(pdfego.CellOptions{Align: "CB", Border: "b"}).
-		Cell("листах", pdfego.CellOptions{Align: "LB"})
+		Cell("на", pdfego.CellOptions{Align: pdfego.AlignBottomLeft}).
+		PagesCount(pdfego.CellOptions{Align: pdfego.AlignBottomCenter, Border: "b"}).
+		Cell("листах", pdfego.CellOptions{Align: pdfego.AlignBottomLeft})
 
 	table = block.Slot(pdfego.NodeOptions{
 		IndentH: 1,
@@ -347,12 +347,12 @@ func (tmpl *updTemplate) signatories(block *pdfego.Block) {
 			pdfego.TableOptions{SpacingH: 1, IndentH: 1})
 
 	table.Row().
-		Cell("Руководитель организации\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: "LB", FitContent: "W"}).
-		Blank("[электронная подпись]", "CB").
-		Blank(tmpl.view.OrgChiefName, "CB").
-		Cell("Главный бухгалтер\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: "LB", FitContent: "W"}).
-		Blank("[электронная подпись]", "CB").
-		Blank(tmpl.view.OrgAccountantName, "CB")
+		Cell("Руководитель организации\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: pdfego.AlignBottomLeft, FitContent: pdfego.FitWords}).
+		Blank("[электронная подпись]", pdfego.AlignBottomCenter).
+		Blank(tmpl.view.OrgChiefName, pdfego.AlignBottomCenter).
+		Cell("Главный бухгалтер\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: pdfego.AlignBottomLeft, FitContent: pdfego.FitWords}).
+		Blank("[электронная подпись]", pdfego.AlignBottomCenter).
+		Blank(tmpl.view.OrgAccountantName, pdfego.AlignBottomCenter)
 	table.Row().
 		Skip().
 		Underscore("(подпись)").
@@ -361,7 +361,7 @@ func (tmpl *updTemplate) signatories(block *pdfego.Block) {
 		Underscore("(подпись)").
 		Underscore("(Ф.И.О.)")
 	table.Row().
-		Cell("Индивидуальный предприниматель\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: "LB", FitContent: "W"}).
+		Cell("Индивидуальный предприниматель\nили иное уполномоченное лицо", pdfego.CellOptions{Height: 10, Align: pdfego.AlignBottomLeft, FitContent: pdfego.FitWords}).
 		BlankEmpty().
 		BlankEmpty().
 		BlankEmpty(pdfego.CellOptions{Colspan: 3})
@@ -540,5 +540,5 @@ func (tmpl *updTemplate) watermark(block *pdfego.Block) {
 	table.Row().
 		Skip().
 		Label(tmpl.view.Certificate.SignerName, opts).
-		Label(fmt.Sprintf("период действия с %s\nпо %s", tmpl.view.Certificate.ValidityPeriodFrom, tmpl.view.Certificate.ValidityPeriodTo), pdfego.CellOptions{FontSize: 5, FitContent: "W"})
+		Label(fmt.Sprintf("период действия с %s\nпо %s", tmpl.view.Certificate.ValidityPeriodFrom, tmpl.view.Certificate.ValidityPeriodTo), pdfego.CellOptions{FontSize: 5, FitContent: pdfego.FitWords})
 }
